@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiny Hands Clay Co. | Handmade Clay Toys by Sanu</title>
+  <meta name="description" content="Tiny Hands Clay Co. is a whimsical handmade clay toy shop by Sanu, age 11. One-of-a-kind clay animals, tiny foods, and joyful characters." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #fff4dd;
+      --paper: #fffaf0;
+      --terracotta: #d9704a;
+      --terracotta-dark: #a84f35;
+      --sun: #ffd166;
+      --sky: #7dcff5;
+      --mint: #9ee6b8;
+      --pink: #ff9fb2;
+      --purple: #b9a5ff;
+      --ink: #403029;
+      --soft-ink: #6b5147;
+      --white: #ffffff;
+      --shadow: 0 18px 36px rgba(112, 70, 46, 0.16);
+      --small-shadow: 0 10px 20px rgba(112, 70, 46, 0.12);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 209, 102, 0.22), transparent 20rem),
+        radial-gradient(circle at 88% 12%, rgba(125, 207, 245, 0.18), transparent 18rem),
+        radial-gradient(circle at 12% 80%, rgba(158, 230, 184, 0.16), transparent 20rem),
+        var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(64, 48, 41, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(64, 48, 41, 0.025) 1px, transparent 1px),
+        radial-gradient(circle, rgba(64, 48, 41, 0.07) 1px, transparent 1px);
+      background-size: 42px 42px, 42px 42px, 13px 13px;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.16;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E");
+    }
+
+    img, svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -80px;
+      left: 16px;
+      background: var(--ink);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 999px;
+      z-index: 20;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 14px 0;
+      background: rgba(255, 244, 221, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 3px dashed rgba(217, 112, 74, 0.22);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Baloo 2", cursive;
+      font-weight: 800;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      color: var(--terracotta-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 45% 55% 50% 50%;
+      background: var(--sun);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 4px 0 rgba(64, 48, 41, 0.28);
+      transform: rotate(-6deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: var(--soft-ink);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: rgba(255, 209, 102, 0.45);
+      transform: rotate(-2deg) translateY(-1px);
+    }
+
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--mint);
+      box-shadow: 4px 5px 0 rgba(64, 48, 41, 0.25);
+      font-weight: 900;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cart-pill:hover {
+      transform: translateY(-2px) rotate(1deg);
+      box-shadow: 6px 7px 0 rgba(64, 48, 41, 0.25);
+    }
+
+    .hero {
+      position: relative;
+      padding: 78px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: clamp(28px, 6vw, 74px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--white);
+      box-shadow: 4px 5px 0 rgba(64, 48, 41, 0.2);
+      color: var(--terracotta-dark);
+      font-weight: 900;
+      margin-bottom: 18px;
+      transform: rotate(-1.5deg);
+    }
+
+    h1, h2, h3 {
+      font-family: "Baloo 2", cursive;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 6.8rem);
+      color: var(--terracotta-dark);
+      max-width: 760px;
+      text-wrap: balance;
+      text-shadow: 3px 3px 0 rgba(255, 209, 102, 0.5);
+    }
+
+    .tagline {
+      margin-top: 22px;
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      color: var(--soft-ink);
+      max-width: 580px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 14px 22px;
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 5px 6px 0 rgba(64, 48, 41, 0.26);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) rotate(-1deg);
+      box-shadow: 8px 9px 0 rgba(64, 48, 41, 0.22);
+      filter: saturate(1.08);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 3px 4px 0 rgba(64, 48, 41, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--sun);
+      font-size: 1.08rem;
+    }
+
+    .btn-secondary {
+      background: var(--sky);
+    }
+
+    .tiny-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--terracotta-dark);
+      font-weight: 900;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 540px;
+    }
+
+    .photo-placeholder {
+      position: relative;
+      height: 500px;
+      border-radius: 38% 62% 48% 52% / 52% 40% 60% 48%;
+      border: 5px solid var(--ink);
+      background:
+        radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.76), transparent 10rem),
+        linear-gradient(135deg, #ffcfda 0%, #fff3ba 38%, #bff0cf 70%, #9fddff 100%);
+      box-shadow: 12px 14px 0 rgba(64, 48, 41, 0.18), var(--shadow);
+      overflow: hidden;
+      transform: rotate(2.2deg);
+    }
+
+    .photo-placeholder::before {
+      content: "Artist photo placeholder";
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      padding: 8px 14px;
+      border: 3px dashed var(--ink);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      font-weight: 900;
+      color: var(--soft-ink);
+      white-space: nowrap;
+    }
+
+    .artist-figure {
+      position: absolute;
+      inset: 78px 36px 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .artist-head {
+      width: 138px;
+      height: 138px;
+      border-radius: 52% 48% 54% 46%;
+      border: 4px solid var(--ink);
+      background: #f4b987;
+      position: relative;
+      margin-inline: auto;
+      box-shadow: 7px 8px 0 rgba(64, 48, 41, 0.14);
+    }
+
+    .artist-head::before,
+    .artist-head::after {
+      content: "";
+      position: absolute;
+      top: 54px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .artist-head::before { left: 38px; }
+    .artist-head::after { right: 38px; }
+
+    .artist-smile {
+      position: absolute;
+      left: 50%;
+      bottom: 34px;
+      width: 42px;
+      height: 22px;
+      border-bottom: 4px solid var(--ink);
+      border-radius: 0 0 50px 50px;
+      transform: translateX(-50%);
+    }
+
+    .artist-hair {
+      position: absolute;
+      top: -19px;
+      left: 50%;
+      width: 156px;
+      height: 78px;
+      transform: translateX(-50%);
+      border-radius: 60px 60px 24px 24px;
+      background: #5d362b;
+      border: 4px solid var(--ink);
+      z-index: -1;
+    }
+
+    .artist-body {
+      width: 220px;
+      height: 150px;
+      margin: -8px auto 0;
+      border: 4px solid var(--ink);
+      border-radius: 45% 55% 20% 25%;
+      background: var(--pink);
+      box-shadow: 7px 8px 0 rgba(64, 48, 41, 0.14);
+      position: relative;
+    }
+
+    .artist-body::before,
+    .artist-body::after {
+      content: "";
+      position: absolute;
+      width: 82px;
+      height: 26px;
+      border: 4px solid var(--ink);
+      background: #f4b987;
+      top: 38px;
+      border-radius: 999px;
+    }
+
+    .artist-body::before {
+      left: -60px;
+      transform: rotate(24deg);
+    }
+
+    .artist-body::after {
+      right: -60px;
+      transform: rotate(-24deg);
+    }
+
+    .holding-tray {
+      width: 280px;
+      height: 82px;
+      border: 4px solid var(--ink);
+      background: var(--white);
+      border-radius: 28px 30px 22px 26px;
+      margin: -18px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 7px 9px 0 rgba(64, 48, 41, 0.14);
+      position: relative;
+      z-index: 2;
+    }
+
+    .mini-toy {
+      width: 44px;
+      height: 44px;
+      border: 3px solid var(--ink);
+      border-radius: 50% 44% 53% 47%;
+      box-shadow: 3px 4px 0 rgba(64, 48, 41, 0.14);
+      animation: floaty 3.4s ease-in-out infinite;
+    }
+
+    .mini-toy:nth-child(1) { background: var(--sun); animation-delay: 0.1s; }
+    .mini-toy:nth-child(2) { background: var(--mint); border-radius: 18px; animation-delay: 0.35s; }
+    .mini-toy:nth-child(3) { background: var(--sky); border-radius: 50% 50% 42% 58%; animation-delay: 0.6s; }
+    .mini-toy:nth-child(4) { background: var(--purple); border-radius: 16px 22px 18px 20px; animation-delay: 0.85s; }
+
+    .floating-doodle {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 70px;
+      height: 70px;
+      border: 4px solid var(--ink);
+      border-radius: 54% 46% 47% 53%;
+      background: var(--white);
+      font-size: 2rem;
+      box-shadow: 6px 7px 0 rgba(64, 48, 41, 0.17);
+      animation: floaty 4s ease-in-out infinite;
+    }
+
+    .doodle-one { top: 32px; right: -12px; background: var(--mint); }
+    .doodle-two { bottom: 74px; left: -8px; background: var(--sun); animation-delay: 0.7s; }
+    .doodle-three { right: 32px; bottom: 8px; background: var(--sky); animation-delay: 1.1s; }
+
+    .section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 44px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 3px dashed rgba(64, 48, 41, 0.55);
+      color: var(--terracotta-dark);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(2.3rem, 5vw, 4.2rem);
+      color: var(--terracotta-dark);
+      text-wrap: balance;
+    }
+
+    .section-heading p {
+      margin-top: 14px;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--soft-ink);
+      font-weight: 700;
+    }
+
+    .about-card {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 36px;
+      align-items: center;
+      padding: clamp(22px, 4vw, 42px);
+      background: rgba(255, 250, 240, 0.88);
+      border: 4px solid var(--ink);
+      border-radius: var(--radius-xl);
+      box-shadow: 11px 13px 0 rgba(64, 48, 41, 0.13), var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -80px;
+      top: -70px;
+      border-radius: 50%;
+      background: rgba(255, 209, 102, 0.48);
+    }
+
+    .small-photo {
+      min-height: 330px;
+      border: 4px solid var(--ink);
+      border-radius: 38px 58px 42px 50px;
+      background:
+        radial-gradient(circle at 50% 36%, rgba(255, 255, 255, 0.6), transparent 8rem),
+        linear-gradient(150deg, var(--mint), var(--sky) 55%, var(--sun));
+      position: relative;
+      box-shadow: var(--small-shadow);
+      transform: rotate(-2deg);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      font-family: "Baloo 2", cursive;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--terracotta-dark);
+    }
+
+    .story {
+      position: relative;
+      z-index: 1;
+    }
+
+    .story p {
+      font-size: clamp(1.15rem, 2vw, 1.35rem);
+      line-height: 1.65;
+      color: var(--soft-ink);
+      font-weight: 800;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 3px solid var(--ink);
+      background: var(--white);
+      box-shadow: 4px 5px 0 rgba(64, 48, 41, 0.16);
+      font-weight: 900;
+    }
+
+    .badge.yellow { background: var(--sun); }
+    .badge.mint { background: var(--mint); }
+    .badge.sky { background: var(--sky); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: rgba(255, 250, 240, 0.94);
+      border: 4px solid var(--ink);
+      border-radius: 30px;
+      padding: 14px;
+      box-shadow: 8px 10px 0 rgba(64, 48, 41, 0.13), var(--small-shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card:nth-child(odd) { transform: rotate(-1deg); }
+    .product-card:nth-child(even) { transform: rotate(1deg); }
+
+    .product-card:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.015);
+      box-shadow: 12px 15px 0 rgba(64, 48, 41, 0.13), var(--shadow);
+    }
+
+    .product-image {
+      aspect-ratio: 1 / 1;
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 3px dashed rgba(64, 48, 41, 0.28);
+      border-radius: 18px;
+    }
+
+    .toy-art {
+      position: relative;
+      width: 72%;
+      height: 72%;
+      display: grid;
+      place-items: center;
+      animation: toyWobble 4s ease-in-out infinite;
+    }
+
+    .toy-sun {
+      width: 108px;
+      height: 108px;
+      border: 4px solid var(--ink);
+      border-radius: 50%;
+      background: var(--sun);
+      position: relative;
+      box-shadow: 7px 8px 0 rgba(64, 48, 41, 0.13);
+    }
+
+    .toy-sun::before,
+    .toy-sun::after,
+    .toy-face::before,
+    .toy-face::after {
+      content: "";
+      position: absolute;
+      background: var(--ink);
+      border-radius: 50%;
+    }
+
+    .toy-sun::before { width: 12px; height: 12px; left: 31px; top: 42px; }
+    .toy-sun::after { width: 12px; height: 12px; right: 31px; top: 42px; }
+
+    .toy-face {
+      position: absolute;
+      left: 50%;
+      bottom: 26px;
+      width: 34px;
+      height: 18px;
+      border-bottom: 4px solid var(--ink);
+      border-radius: 0 0 50px 50px;
+      transform: translateX(-50%);
+    }
+
+    .toy-cat {
+      width: 118px;
+      height: 104px;
+      border: 4px solid var(--ink);
+      border-radius: 50% 50% 44% 46%;
+      background: var(--terracotta);
+      position: relative;
+      box-shadow: 7px 8px 0 rgba(64, 48, 41, 0.13);
+    }
+
+    .toy-cat::before,
+    .toy-cat::after {
+      content: "";
+      position: absolute;
+      top: -25px;
+      width: 42px;
+      height: 42px;
+      background: var(--terracotta);
+      border: 4px solid var(--ink);
+      transform: rotate(45deg);
+      z-index: -1;
+    }
+
+    .toy-cat::before { left: 10px; }
+    .toy-cat::after { right: 10px; }
+
+    .cat-eyes,
+    .cat-eyes::after {
+      position: absolute;
+      content: "";
+      top: 42px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .cat-eyes { left: 36px; }
+    .cat-eyes::after { left: 36px; top: 0; }
+
+    .cat-mouth {
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      width: 28px;
+      height: 14px;
+      border-bottom: 4px solid var(--ink);
+      border-radius: 0 0 40px 40px;
+      transform: translateX(-50%);
+    }
+
+    .toy-donut {
+      width: 128px;
+      height: 128px;
+      border: 4px solid var(--ink);
+      border-radius: 50%;
+      background: conic-gradient(var(--pink), var(--sun), var(--sky), var(--mint), var(--pink));
+      position: relative;
+      box-shadow: 7px 8px 0 rgba(64, 48, 41, 0.13);
+    }
+
+    .toy-donut::before {
+      content: "";
+      position: absolute;
+      inset: 37px;
+      border-radius: 50%;
+      border: 4px solid var(--ink);
+      background: var(--paper);
+    }
+
+    .toy-bunny {
+      width: 108px;
+      height: 112px;
+      border: 4px solid var(--ink);
+      border-radius: 50% 50% 44% 46%;
+      background: var(--white);
+      position: relative;
+      box-shadow: 7px 8px 0 rgba(64, 48, 41, 0.13);
+    }
+
+    .toy-bunny::before,
+    .toy-bunny::after {
+      content: "";
+      position: absolute;
+      top: -62px;
+      width: 35px;
+      height: 78px;
+      border: 4px solid var(--ink);
+      border-radius: 999px;
+      background: var(--white);
+      z-index: -1;
+    }
+
+    .toy-bunny::before { left: 18px; transform: rotate(-10deg); }
+    .toy-bunny::after { right: 18px; transform: rotate(10deg); }
+
+    .toy-frog {
+      width: 126px;
+      height: 104px;
+      border: 4px solid var(--ink);
+      border-radius: 50% 50% 42% 42%;
+      background: var(--mint);
+      position: relative;
+      box-shadow: 7px 8px 0 rgba(64, 48, 41, 0.13);
+    }
+
+    .toy-frog::before,
+    .toy-frog::after {
+      content: "";
+      position: absolute;
+      top: -26px;
+      width: 42px;
+      height: 42px;
+      border: 4px solid var(--ink);
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    .toy-frog::before { left: 14px; }
+    .toy-frog::after { right: 14px; }
+
+    .toy-rocket {
+      width: 96px;
+      height: 138px;
+      border: 4px solid var(--ink);
+      border-radius: 58% 58% 35% 35%;
+      background: var(--sky);
+      position: relative;
+      box-shadow: 7px 8px 0 rgba(64, 48, 41, 0.13);
+    }
+
+    .toy-rocket::before {
+      content: "";
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border: 4px solid var(--ink);
+      border-radius: 50%;
+      background: var(--sun);
+      top: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .toy-berry {
+      width: 112px;
+      height: 124px;
+      border: 4px solid var(--ink);
+      border-radius: 55% 45% 58% 42%;
+      background: #ff5f7d;
+      position: relative;
+      box-shadow: 7px 8px 0 rgba(64, 48, 41, 0.13);
+    }
+
+    .toy-berry::before {
+      content: "";
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      width: 58px;
+      height: 34px;
+      background: var(--mint);
+      border: 4px solid var(--ink);
+      border-radius: 50% 50% 30% 30%;
+      transform: translateX(-50%) rotate(-5deg);
+    }
+
+    .toy-cloud {
+      width: 140px;
+      height: 82px;
+      border: 4px solid var(--ink);
+      border-radius: 999px;
+      background: var(--white);
+      position: relative;
+      box-shadow: 7px 8px 0 rgba(64, 48, 41, 0.13);
+    }
+
+    .toy-cloud::before,
+    .toy-cloud::after {
+      content: "";
+      position: absolute;
+      border: 4px solid var(--ink);
+      border-radius: 50%;
+      background: var(--white);
+      z-index: -1;
+    }
+
+    .toy-cloud::before { width: 70px; height: 70px; left: 18px; top: -36px; }
+    .toy-cloud::after { width: 62px; height: 62px; right: 18px; top: -28px; }
+
+    .product-info {
+      padding: 14px 4px 4px;
+    }
+
+    .product-topline {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .product-card h3 {
+      font-size: 1.55rem;
+      color: var(--terracotta-dark);
+    }
+
+    .price-tag {
+      display: inline-flex;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 3px solid var(--ink);
+      background: var(--sun);
+      box-shadow: 3px 4px 0 rgba(64, 48, 41, 0.14);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .mini-badge {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(158, 230, 184, 0.55);
+      border: 2px dashed rgba(64, 48, 41, 0.45);
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--soft-ink);
+      margin-bottom: 14px;
+    }
+
+    .add-cart {
+      width: 100%;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--sky);
+      color: var(--ink);
+      padding: 10px 12px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 4px 5px 0 rgba(64, 48, 41, 0.16);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .add-cart:hover {
+      animation: wiggle 0.38s ease-in-out;
+      box-shadow: 6px 7px 0 rgba(64, 48, 41, 0.15);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .reason-card {
+      border: 4px solid var(--ink);
+      border-radius: 30px;
+      padding: 26px 20px;
+      background: rgba(255, 250, 240, 0.94);
+      box-shadow: 8px 10px 0 rgba(64, 48, 41, 0.13), var(--small-shadow);
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-6px) rotate(-1deg);
+    }
+
+    .reason-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      border: 4px solid var(--ink);
+      border-radius: 48% 52% 54% 46%;
+      background: var(--sun);
+      font-size: 2.05rem;
+      box-shadow: 5px 6px 0 rgba(64, 48, 41, 0.16);
+    }
+
+    .reason-card:nth-child(2) .reason-icon { background: var(--pink); }
+    .reason-card:nth-child(3) .reason-icon { background: var(--sky); }
+    .reason-card:nth-child(4) .reason-icon { background: var(--mint); }
+
+    .reason-card h3 {
+      font-size: 1.5rem;
+      color: var(--terracotta-dark);
+      margin-bottom: 8px;
+    }
+
+    .reason-card p {
+      color: var(--soft-ink);
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .reviews {
+      background:
+        linear-gradient(135deg, rgba(255, 209, 102, 0.22), rgba(125, 207, 245, 0.2)),
+        rgba(255, 250, 240, 0.5);
+      border-top: 4px dashed rgba(64, 48, 41, 0.18);
+      border-bottom: 4px dashed rgba(64, 48, 41, 0.18);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .review-card {
+      border: 4px solid var(--ink);
+      border-radius: 34px;
+      padding: 26px;
+      background: var(--white);
+      box-shadow: 8px 10px 0 rgba(64, 48, 41, 0.13), var(--small-shadow);
+      position: relative;
+    }
+
+    .review-card:nth-child(1) { transform: rotate(-1.3deg); }
+    .review-card:nth-child(2) { transform: rotate(1.1deg); }
+    .review-card:nth-child(3) { transform: rotate(-0.5deg); }
+
+    .stars {
+      color: #f4a62a;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      text-shadow: 1px 1px 0 var(--ink);
+    }
+
+    blockquote {
+      color: var(--soft-ink);
+      font-size: 1.08rem;
+      line-height: 1.65;
+      font-weight: 800;
+    }
+
+    .reviewer {
+      margin-top: 16px;
+      font-weight: 900;
+      color: var(--terracotta-dark);
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-card,
+    .form-card {
+      border: 4px solid var(--ink);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 250, 240, 0.94);
+      box-shadow: 10px 12px 0 rgba(64, 48, 41, 0.13), var(--shadow);
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .contact-card {
+      position: sticky;
+      top: 104px;
+    }
+
+    .contact-card h3,
+    .form-card h3 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--terracotta-dark);
+      margin-bottom: 14px;
+    }
+
+    .contact-card p {
+      color: var(--soft-ink);
+      line-height: 1.65;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: var(--white);
+      font-weight: 900;
+      box-shadow: 4px 5px 0 rgba(64, 48, 41, 0.14);
+      transition: transform 0.18s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-3px) rotate(1deg);
+    }
+
+    .parent-note {
+      margin-top: 22px;
+      padding: 14px;
+      border-radius: 22px;
+      border: 3px dashed rgba(64, 48, 41, 0.45);
+      background: rgba(255, 209, 102, 0.28);
+      font-weight: 900;
+      color: var(--terracotta-dark);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--soft-ink);
+      font-weight: 900;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      background: var(--white);
+      color: var(--ink);
+      padding: 14px 15px;
+      outline: none;
+      box-shadow: 4px 5px 0 rgba(64, 48, 41, 0.12);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--terracotta);
+      transform: translateY(-2px);
+      box-shadow: 6px 7px 0 rgba(64, 48, 41, 0.12);
+    }
+
+    textarea {
+      min-height: 142px;
+      resize: vertical;
+    }
+
+    .form-message {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(158, 230, 184, 0.55);
+      border: 3px dashed rgba(64, 48, 41, 0.42);
+      font-weight: 900;
+      color: var(--terracotta-dark);
+    }
+
+    .form-message.show {
+      display: block;
+    }
+
+    .footer {
+      padding: 38px 0;
+      text-align: center;
+      background: var(--terracotta-dark);
+      color: var(--paper);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer p {
+      font-family: "Baloo 2", cursive;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer::before {
+      content: "✦  ✿  ★  ♡  ✦  ✿  ★  ♡  ✦  ✿  ★";
+      position: absolute;
+      inset: 8px auto auto 50%;
+      transform: translateX(-50%);
+      opacity: 0.18;
+      white-space: nowrap;
+      font-size: 3.5rem;
+    }
+
+    .squiggle {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.58;
+      z-index: -1;
+    }
+
+    .squiggle svg path {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .squiggle-a { top: 42px; left: 2%; transform: rotate(-8deg); }
+    .squiggle-b { right: 4%; bottom: 70px; transform: rotate(12deg); }
+    .squiggle-c { left: 3%; bottom: 24px; transform: rotate(7deg); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .pop-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(100px);
+      opacity: 0;
+      z-index: 30;
+      background: var(--mint);
+      border: 4px solid var(--ink);
+      border-radius: 999px;
+      padding: 12px 18px;
+      box-shadow: 6px 8px 0 rgba(64, 48, 41, 0.22);
+      color: var(--ink);
+      font-weight: 900;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      text-align: center;
+      max-width: calc(100% - 28px);
+    }
+
+    .pop-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    @keyframes toyWobble {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(-5px); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0); }
+      20% { transform: rotate(-3deg); }
+      40% { transform: rotate(3deg); }
+      60% { transform: rotate(-2deg); }
+      80% { transform: rotate(2deg); }
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .about-card,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+
+      .hero-art {
+        min-height: 480px;
+        max-width: 560px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .photo-placeholder {
+        height: 460px;
+      }
+
+      .products-grid,
+      .why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 24px, 1160px);
+      }
+
+      .site-header {
+        padding: 10px 0;
+      }
+
+      .brand {
+        font-size: 1.15rem;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+      .cart-pill {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+
+      h1 {
+        font-size: clamp(2.85rem, 16vw, 4.4rem);
+      }
+
+      .hero {
+        padding: 42px 0 56px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .btn, .tiny-note {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-art {
+        min-height: 390px;
+      }
+
+      .photo-placeholder {
+        height: 380px;
+      }
+
+      .artist-figure {
+        inset: 78px 18px 0;
+        transform: scale(0.82);
+        transform-origin: center top;
+      }
+
+      .floating-doodle {
+        width: 56px;
+        height: 56px;
+        font-size: 1.45rem;
+      }
+
+      .doodle-one { right: -2px; }
+      .doodle-two { left: 0; bottom: 44px; }
+      .doodle-three { right: 18px; }
+
+      .section {
+        padding: 58px 0;
+      }
+
+      .about-card,
+      .contact-card,
+      .form-card {
+        border-radius: 26px;
+        box-shadow: 7px 8px 0 rgba(64, 48, 41, 0.13), var(--small-shadow);
+      }
+
+      .small-photo {
+        min-height: 250px;
+      }
+
+      .products-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-card:nth-child(odd),
+      .product-card:nth-child(even),
+      .review-card:nth-child(1),
+      .review-card:nth-child(2),
+      .review-card:nth-child(3) {
+        transform: none;
+      }
+
+      .social-links {
+        flex-direction: column;
+      }
+
+      .social-link {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#shop">Skip to shop</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Tiny Hands Clay Co. home">
+        <span class="brand-mark" aria-hidden="true">🌈</span>
+        Tiny Hands Clay Co.
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About Sanu</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#why">Why Buy</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Custom Order</a></li>
+        </ul>
+      </nav>
+
+      <a href="#shop" class="cart-pill" aria-label="View cart">
+        🧺 Cart <span id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="squiggle squiggle-a" aria-hidden="true">
+        <svg width="160" height="70" viewBox="0 0 160 70" fill="none"><path d="M8 40C28 7 50 72 72 34C92 -1 112 72 150 20" stroke="#D9704A" stroke-width="8"/></svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Tiny toys. Big imagination. ✨</div>
+          <h1 id="hero-title">Handmade with love by Sanu, age 11 🌟</h1>
+          <p class="tagline">Every toy is one-of-a-kind — just like you!</p>
+
+          <div class="hero-actions">
+            <a href="#shop" class="btn btn-primary">Shop Now 🛍️</a>
+            <a href="#contact" class="btn btn-secondary">Ask for a Custom Toy 💌</a>
+            <span class="tiny-note">☁️ Soft clay magic, made by hand</span>
+          </div>
+        </div>
+
+        <div class="hero-art reveal" style="--delay: 120ms">
+          <div class="photo-placeholder" aria-label="Placeholder illustration of Sanu holding her clay creations">
+            <div class="artist-figure" aria-hidden="true">
+              <div>
+                <div class="artist-head">
+                  <div class="artist-hair"></div>
+                  <div class="artist-smile"></div>
+                </div>
+                <div class="artist-body"></div>
+                <div class="holding-tray">
+                  <span class="mini-toy"></span>
+                  <span class="mini-toy"></span>
+                  <span class="mini-toy"></span>
+                  <span class="mini-toy"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-doodle doodle-one" aria-hidden="true">⭐</div>
+          <div class="floating-doodle doodle-two" aria-hidden="true">💛</div>
+          <div class="floating-doodle doodle-three" aria-hidden="true">✿</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-card reveal">
+          <div class="small-photo">Small photo placeholder<br>for Sanu 🎨</div>
+          <div class="story">
+            <span class="section-kicker">Meet the maker</span>
+            <h2 id="about-title">About the Artist</h2>
+            <p>Hi! I'm Sanu. I love making clay animals, food, and little characters. Every toy I make is special — I use my own two hands to sculpt, paint, and package them just for you!</p>
+            <div class="badge-row" aria-label="Shop badges">
+              <span class="badge yellow">Kid-Made ✦ 100% Handcrafted</span>
+              <span class="badge mint">Painted with care</span>
+              <span class="badge sky">Packed like a tiny gift</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shop" aria-labelledby="shop-title">
+      <div class="squiggle squiggle-b" aria-hidden="true">
+        <svg width="180" height="92" viewBox="0 0 180 92" fill="none"><path d="M14 64C35 16 61 92 86 43C111 -3 138 91 166 25" stroke="#7DCFF5" stroke-width="9"/></svg>
+      </div>
+
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Tiny handmade treasures</span>
+          <h2 id="shop-title">Shop Clay Cuties</h2>
+          <p>Each toy has its own funny little shape, tiny fingerprints, and happy handmade personality.</p>
+        </div>
+
+        <div class="products-grid" aria-label="Product list">
+          <article class="product-card reveal" style="--delay: 0ms">
+            <div class="product-image" aria-label="Smiling Sun toy placeholder"><div class="toy-art"><div class="toy-sun"><span class="toy-face"></span></div></div></div>
+            <div class="product-info">
+              <div class="product-topline"><h3>Smiling Sun</h3><span class="price-tag">₹149</span></div>
+              <span class="mini-badge">Handmade badge</span>
+              <button class="add-cart" type="button" data-product="Smiling Sun">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 80ms">
+            <div class="product-image" aria-label="Chunky Cat toy placeholder"><div class="toy-art"><div class="toy-cat"><span class="cat-eyes"></span><span class="cat-mouth"></span></div></div></div>
+            <div class="product-info">
+              <div class="product-topline"><h3>Chunky Cat</h3><span class="price-tag">₹199</span></div>
+              <span class="mini-badge">Handmade badge</span>
+              <button class="add-cart" type="button" data-product="Chunky Cat">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 160ms">
+            <div class="product-image" aria-label="Rainbow Donut toy placeholder"><div class="toy-art"><div class="toy-donut"></div></div></div>
+            <div class="product-info">
+              <div class="product-topline"><h3>Rainbow Donut</h3><span class="price-tag">₹179</span></div>
+              <span class="mini-badge">Handmade badge</span>
+              <button class="add-cart" type="button" data-product="Rainbow Donut">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 240ms">
+            <div class="product-image" aria-label="Sleepy Bunny toy placeholder"><div class="toy-art"><div class="toy-bunny"><span class="cat-eyes"></span><span class="cat-mouth"></span></div></div></div>
+            <div class="product-info">
+              <div class="product-topline"><h3>Sleepy Bunny</h3><span class="price-tag">₹229</span></div>
+              <span class="mini-badge">Handmade badge</span>
+              <button class="add-cart" type="button" data-product="Sleepy Bunny">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 40ms">
+            <div class="product-image" aria-label="Tiny Frog toy placeholder"><div class="toy-art"><div class="toy-frog"><span class="cat-eyes"></span><span class="cat-mouth"></span></div></div></div>
+            <div class="product-info">
+              <div class="product-topline"><h3>Tiny Frog</h3><span class="price-tag">₹159</span></div>
+              <span class="mini-badge">Handmade badge</span>
+              <button class="add-cart" type="button" data-product="Tiny Frog">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 120ms">
+            <div class="product-image" aria-label="Pocket Rocket toy placeholder"><div class="toy-art"><div class="toy-rocket"></div></div></div>
+            <div class="product-info">
+              <div class="product-topline"><h3>Pocket Rocket</h3><span class="price-tag">₹249</span></div>
+              <span class="mini-badge">Handmade badge</span>
+              <button class="add-cart" type="button" data-product="Pocket Rocket">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 200ms">
+            <div class="product-image" aria-label="Happy Berry toy placeholder"><div class="toy-art"><div class="toy-berry"><span class="cat-eyes"></span><span class="cat-mouth"></span></div></div></div>
+            <div class="product-info">
+              <div class="product-topline"><h3>Happy Berry</h3><span class="price-tag">₹189</span></div>
+              <span class="mini-badge">Handmade badge</span>
+              <button class="add-cart" type="button" data-product="Happy Berry">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="--delay: 280ms">
+            <div class="product-image" aria-label="Cloud Buddy toy placeholder"><div class="toy-art"><div class="toy-cloud"><span class="cat-eyes"></span><span class="cat-mouth"></span></div></div></div>
+            <div class="product-info">
+              <div class="product-topline"><h3>Cloud Buddy</h3><span class="price-tag">₹169</span></div>
+              <span class="mini-badge">Handmade badge</span>
+              <button class="add-cart" type="button" data-product="Cloud Buddy">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Why it feels special</span>
+          <h2 id="why-title">Why Buy From Me? 💛</h2>
+          <p>These are not factory toys. They are tiny handmade characters with wobbles, smiles, and a story.</p>
+        </div>
+
+        <div class="why-grid">
+          <article class="reason-card reveal" style="--delay: 0ms">
+            <div class="reason-icon">✋</div>
+            <h3>100% Handmade</h3>
+            <p>Every piece is sculpted, shaped, painted, and packed by hand.</p>
+          </article>
+          <article class="reason-card reveal" style="--delay: 90ms">
+            <div class="reason-icon">💛</div>
+            <h3>Made with Love</h3>
+            <p>Made slowly and joyfully, with lots of tiny careful details.</p>
+          </article>
+          <article class="reason-card reveal" style="--delay: 180ms">
+            <div class="reason-icon">🌈</div>
+            <h3>One-of-a-Kind</h3>
+            <p>No two toys are exactly the same, and that is the magic.</p>
+          </article>
+          <article class="reason-card reveal" style="--delay: 270ms">
+            <div class="reason-icon">🚀</div>
+            <h3>Kid Entrepreneur</h3>
+            <p>You are supporting a young artist learning to dream big.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Happy little notes</span>
+          <h2 id="reviews-title">Customer Reviews</h2>
+          <p>Sweet messages from people who adopted tiny clay friends.</p>
+        </div>
+
+        <div class="review-grid">
+          <article class="review-card reveal" style="--delay: 0ms">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <blockquote>“The little cat made my daughter laugh immediately. It feels so personal and adorable.”</blockquote>
+            <p class="reviewer">— Ananya M.</p>
+          </article>
+          <article class="review-card reveal" style="--delay: 100ms">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <blockquote>“The packaging was cute, the toy was colorful, and you can tell it was made with care.”</blockquote>
+            <p class="reviewer">— Rohan S.</p>
+          </article>
+          <article class="review-card reveal" style="--delay: 200ms">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <blockquote>“I ordered a custom tiny donut. It is now sitting on my desk like a happy charm.”</blockquote>
+            <p class="reviewer">— Meera K.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="squiggle squiggle-c" aria-hidden="true">
+        <svg width="150" height="80" viewBox="0 0 150 80" fill="none"><path d="M8 25C31 67 48 -9 74 38C98 82 116 6 141 48" stroke="#9EE6B8" stroke-width="8"/></svg>
+      </div>
+
+      <div class="container contact-wrap">
+        <div class="contact-card reveal">
+          <span class="section-kicker">Custom clay magic</span>
+          <h2 id="contact-title">Contact / Order</h2>
+          <h3>Want something custom?</h3>
+          <p>Want something custom? I'd love to make it for you!</p>
+          <p style="margin-top: 14px;">Send a message with your idea — maybe a pet, favorite snack, tiny character, or a colorful surprise.</p>
+
+          <div class="social-links" aria-label="Social links">
+            <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener">📸 Instagram</a>
+            <a class="social-link" href="https://wa.me/" target="_blank" rel="noopener">💬 WhatsApp</a>
+          </div>
+
+          <div class="parent-note">Orders and messages should be handled with a parent or guardian. 🌼</div>
+        </div>
+
+        <form class="form-card reveal" style="--delay: 120ms" id="orderForm">
+          <h3>Send a tiny note 💌</h3>
+          <div class="form-grid">
+            <label>
+              Name
+              <input type="text" name="name" placeholder="Your name" required>
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+            <label>
+              Message
+              <textarea name="message" placeholder="Tell Sanu what clay toy you would love..." required></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Send Message ✨</button>
+          </div>
+          <p class="form-message" id="formMessage">Thank you! This is a demo form, so no message was actually sent — but your clay idea sounds wonderful. 🌈</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Made with 🤍 and clay by Sanu, age 11</p>
+    </div>
+  </footer>
+
+  <div class="pop-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    revealEls.forEach((el, index) => {
+      if (!el.style.getPropertyValue('--delay')) {
+        el.style.setProperty('--delay', `${Math.min(index * 45, 260)}ms`);
+      }
+      observer.observe(el);
+    });
+
+    const toast = document.getElementById('toast');
+    const cartCount = document.getElementById('cartCount');
+    let cartItems = 0;
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.querySelectorAll('.add-cart').forEach((button) => {
+      button.addEventListener('click', () => {
+        cartItems += 1;
+        cartCount.textContent = cartItems;
+        const product = button.dataset.product || 'tiny clay toy';
+        showToast(`${product} hopped into your cart! 🧺`);
+      });
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.getElementById('formMessage').classList.add('show');
+      showToast('Your sweet clay idea was received in this demo! 💌');
+      event.currentTarget.reset();
+    });
+  </script>
+</body>
+</html>
